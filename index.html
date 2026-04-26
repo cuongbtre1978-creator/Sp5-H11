@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Thí Nghiệm Ảo Cô Thùy - Cân Bằng Hóa Học KNTT 11</title>
+    <!-- Tích hợp Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* -------------------- NỀN CHUYỂN ĐỘNG MA THUẬT -------------------- */
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            color: #1e293b;
+            /* Animated Gradient Background */
+            background: linear-gradient(-45deg, #0f172a, #312e81, #4c1d95, #1e3a8a, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* -------------------- GLASSMORPHISM (HIỆU ỨNG KÍNH MỜ) -------------------- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-inner {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tiêu đề lấp lánh */
+        .gradient-text {
+            background: linear-gradient(to right, #ff8a00, #e52e71, #9c27b0, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShine 5s linear infinite;
+            background-size: 200% auto;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        /* -------------------- TAB STYLES -------------------- */
+        .tabs-container {
+            background: rgba(248, 250, 252, 0.8);
+            border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+        }
+        .tab-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #64748b;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
+        
+        .tab-btn.active-tab1 {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white; border-color: #ff758c; box-shadow: 0 8px 20px rgba(255, 117, 140, 0.5); transform: translateY(-3px);
+        }
+        .tab-btn.active-tab2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white; border-color: #4facfe; box-shadow: 0 8px 20px rgba(79, 172, 254, 0.5); transform: translateY(-3px);
+        }
+        .tab-btn.active-tab3 {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white; border-color: #fda085; box-shadow: 0 8px 20px rgba(253, 160, 133, 0.5); transform: translateY(-3px);
+        }
+        
+        /* -------------------- BUTTONS -------------------- */
+        .cute-btn {
+            background: linear-gradient(145deg, #ffffff, #f0f4f8);
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.05), -4px -4px 10px rgba(255,255,255,0.8);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .cute-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg); transition: all 0.5s ease;
+        }
+        .cute-btn:hover::before { left: 200%; }
+        .cute-btn:hover { border-color: #cbd5e1; transform: translateY(-2px); box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -6px -6px 15px rgba(255,255,255,0.9); }
+        .cute-btn:active { transform: translateY(1px); box-shadow: inset 4px 4px 10px rgba(0,0,0,0.05), inset -4px -4px 10px rgba(255,255,255,0.8); }
+
+        /* -------------------- DỤNG CỤ THỦY TINH ĐẸP MẮT (GLASSWARE) -------------------- */
+        .glass-texture {
+            background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 100%);
+            box-shadow: inset 5px 5px 15px rgba(255,255,255,0.9), inset -5px -5px 15px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(4px);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        /* Cốc thủy tinh Tab 1 */
+        .beaker-container { width: 180px; height: 240px; position: relative; margin: 0 auto; filter: drop-shadow(0 15px 15px rgba(0,0,0,0.1)); }
+        .beaker-glass {
+            position: absolute; bottom: 0; width: 100%; height: 100%;
+            border: 6px solid rgba(255,255,255,0.9); border-top: none; border-radius: 0 0 40px 40px;
+            z-index: 10; overflow: hidden;
+        }
+        .beaker-lip {
+            position: absolute; top: -6px; left: -15px; width: calc(100% + 30px); height: 12px;
+            background: rgba(255,255,255,0.9); border-radius: 10px; z-index: 11;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .beaker-liquid {
+            position: absolute; bottom: 0; width: 100%; height: 70%;
+            background-color: #ffb6c1; transition: background-color 0.5s ease; border-radius: 0 0 32px 32px; z-index: 5;
+            box-shadow: inset 0 -20px 30px rgba(0,0,0,0.1), inset 10px 0 20px rgba(255,255,255,0.3);
+        }
+        
+        /* Hiệu ứng phản quang trên mặt chất lỏng */
+        .beaker-liquid::after {
+            content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 8px;
+            background: rgba(255,255,255,0.4); border-radius: 50%; filter: blur(2px);
+        }
+
+        .bar-container { height: 200px; display: flex; align-items: flex-end; gap: 15px; padding: 10px; border-bottom: 3px solid #cbd5e1; border-left: 3px solid #cbd5e1; }
+        .bar-wrapper { display: flex; flex-direction: column; align-items: center; width: 60px; }
+        .bar { width: 40px; border-radius: 8px 8px 0 0; transition: height 0.3s ease; position: relative; box-shadow: 0 0 10px rgba(0,0,0,0.1) inset; }
+        .bar-label { margin-top: 10px; font-weight: 800; font-size: 0.9rem; }
+        .bar-value { position: absolute; top: -25px; width: 100%; text-align: center; font-weight: 900; font-size: 0.85rem; }
+
+        /* -------------------- TAB 2: ÁP SUẤT (Trang 12) -------------------- */
+        .cylinder-container { position: relative; width: 200px; height: 300px; margin: 40px auto; filter: drop-shadow(0 20px 20px rgba(0,0,0,0.15)); }
+        .cylinder-body {
+            position: absolute; bottom: 0; width: 100%; height: 100%;
+            border: 6px solid #cbd5e1; border-top: none; border-radius: 0 0 20px 20px;
+            background: #0f172a; overflow: hidden; box-shadow: inset 10px 0 20px rgba(0,0,0,0.5);
+        }
+        .piston {
+            position: absolute; top: 50px; left: -10px; width: calc(100% + 20px); height: 30px;
+            background: linear-gradient(to bottom, #94a3b8, #475569); border-radius: 10px; cursor: ns-resize; z-index: 20;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 -5px 10px rgba(255,255,255,0.2) inset, 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .piston-handle { width: 20px; height: 80px; background: linear-gradient(to right, #cbd5e1, #94a3b8); position: absolute; top: -80px; border-radius: 10px 10px 0 0; }
+        .piston-grip { width: 60px; height: 15px; background: #334155; position: absolute; top: -80px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.2); }
+        #particleCanvas { position: absolute; bottom: 0; left: 0; z-index: 6; pointer-events: none; }
+        
+        .gauge-container {
+            position: relative; width: 140px; height: 140px; background: radial-gradient(circle, #ffffff, #f1f5f9); border-radius: 50%;
+            border: 8px solid #cbd5e1; display: flex; justify-content: center; align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .gauge-center { width: 24px; height: 24px; background: #334155; border-radius: 50%; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .gauge-needle {
+            position: absolute; width: 4px; height: 60px; background: #ef4444; bottom: 50%; left: calc(50% - 2px);
+            transform-origin: bottom center; transition: transform 0.1s linear; z-index: 9; border-radius: 4px 4px 0 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+        }
+        .gauge-ticks { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, transparent 0deg 15deg, #64748b 15deg 18deg); opacity: 0.15; }
+
+        /* -------------------- TAB 3: NHIỆT ĐỘ (HỆ 2 ỐNG NGHIỆM) -------------------- */
+        .twin-tubes-container { display: flex; align-items: flex-end; justify-content: center; position: relative; height: 260px; margin-top: 20px; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.1)); }
+        .test-tube-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; }
+        .test-tube { 
+            width: 46px; height: 180px; border: 4px solid rgba(255,255,255,0.9); border-top: none; border-radius: 0 0 23px 23px; 
+            position: relative; overflow: hidden; z-index: 10; 
+        }
+        .tube-stopper { position: absolute; top: -12px; width: 54px; height: 20px; background: #475569; border-radius: 4px; z-index: 12; border-bottom: 4px solid #334155;}
+        .tube-gas { position: absolute; bottom: 0; width: 100%; height: 100%; background-color: #b45309; z-index: 5; opacity: 0.9; transition: background-color 0.5s ease; box-shadow: inset 10px 0 15px rgba(255,255,255,0.2);}
+        .tube-label { font-weight: 900; margin-bottom: 8px; color: #334155; font-size: 1.2rem; background: white; padding: 2px 10px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+        
+        .connecting-pipe { position: absolute; top: 40px; left: 46px; width: 70px; height: 14px; border-top: 4px solid rgba(255,255,255,0.9); border-bottom: 4px solid rgba(255,255,255,0.9); background: rgba(255,255,255,0.2); z-index: 8; display: flex; align-items: center; justify-content: center; overflow: visible;}
+        .pipe-gas { position: absolute; width: 100%; height: 100%; background-color: #b45309; transition: opacity 0.3s ease; opacity: 0.9; z-index: 6; }
+        
+        .valve-k { width: 14px; height: 38px; background: #3b82f6; border-radius: 6px; z-index: 15; cursor: pointer; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease; box-shadow: 2px 2px 8px rgba(0,0,0,0.3); position: relative; border: 1px solid #2563eb;}
+        .valve-k::after { content: 'K'; position: absolute; top: -22px; left: 0px; font-weight: 900; font-size: 14px; color: #1d4ed8; transition: color 0.3s ease;}
+        .valve-k:hover { transform: scale(1.1); }
+        .valve-k.closed { transform: rotate(90deg); background: #ef4444; border-color: #dc2626;}
+        .valve-k.closed::after { color: #ef4444; transform: rotate(-90deg) translate(-12px, -15px); }
+        .valve-k.closed:hover { transform: rotate(90deg) scale(1.1); }
+        
+        /* Chậu nước đá lấp lánh */
+        .ice-bath { position: absolute; bottom: -15px; left: -30px; width: 106px; height: 120px; border: 3px solid rgba(255,255,255,0.8); border-top: none; border-radius: 0 0 25px 25px; background: rgba(147, 197, 253, 0.4); z-index: 15; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; padding: 5px; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; backdrop-filter: blur(2px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);}
+        .ice-cube { width: 20px; height: 20px; background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4)); border: 1px solid #bfdbfe; border-radius: 4px; margin: 1px; box-shadow: inset -2px -2px 4px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.1); animation: floatIce 3s ease-in-out infinite alternate;}
+        
+        @keyframes floatIce {
+            from { transform: translateY(0px) rotate(auto); }
+            to { transform: translateY(-3px) rotate(auto); }
+        }
+
+        /* -------------------- AI CHATBOT TỎA SÁNG -------------------- */
+        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; }
+        .chat-button {
+            width: 65px; height: 65px; border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 30px;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.5); border: 2px solid rgba(255,255,255,0.5);
+            animation: pulseBot 2s infinite; transition: transform 0.3s ease;
+        }
+        @keyframes pulseBot {
+            0% { box-shadow: 0 0 0 0 rgba(118, 75, 162, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(118, 75, 162, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(118, 75, 162, 0); }
+        }
+        .chat-button:hover { transform: scale(1.1) rotate(10deg); animation: none; }
+        .chat-panel {
+            width: 360px; height: 500px; border-radius: 24px; display: none; flex-direction: column; overflow: hidden;
+            margin-bottom: 15px; border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+        }
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 16px;
+            font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; background: transparent; display: flex; flex-direction: column; gap: 12px; }
+        .msg { max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
+        .msg-ai { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; color: #334155; border: 1px solid #e2e8f0;}
+        .msg-user { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); align-self: flex-end; border-bottom-right-radius: 4px; color: #fff; font-weight: 600;}
+        .chat-input-area { padding: 12px; background: white; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; }
+        .chat-input-box { display: flex; gap: 8px; }
+        .chat-input { flex: 1; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 24px; outline: none; color: #333; transition: border-color 0.3s; font-family: 'Nunito', sans-serif;}
+        .chat-input:focus { border-color: #764ba2; }
+        .chat-send { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3); transition: transform 0.2s;}
+        .chat-send:active { transform: scale(0.9); }
+        .typing-indicator { display: none; align-self: flex-start; padding: 8px 16px; background: #e2e8f0; border-radius: 15px; font-size: 13px; color: #64748b; font-weight: bold; animation: pulse 1.5s infinite;}
+    </style>
+</head>
+<body class="p-4 md:p-8 flex items-center justify-center">
+
+    <div class="w-full max-w-5xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold gradient-text mb-3 drop-shadow-lg tracking-tight">👩‍🔬 Phòng Thí Nghiệm Ảo KNTT 11</h1>
+            <p class="text-xl text-blue-100 font-bold drop-shadow-md">Khám phá Chuyển dịch Cân bằng Hóa học cực "Chill"</p>
+        </div>
+
+        <!-- Container Chính (Glassmorphism) -->
+        <div class="glass-panel rounded-[2.5rem] overflow-hidden transition-all duration-500">
+            
+            <!-- Tabs Navigation -->
+            <div class="tabs-container flex flex-wrap md:flex-nowrap p-3 gap-3 rounded-t-[2.5rem]">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn active-tab1 flex-1 py-4 font-extrabold rounded-[1.5rem] text-[15px] md:text-lg flex items-center justify-center gap-2">
+                    <span class="text-2xl md:text-3xl">🧪</span> Nồng độ (Tr 11)
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn flex-1 py-4 font-extrabold rounded-[1.5rem] text-[15px] md:text-lg flex items-center justify-center gap-2">
+                    <span class="text-2xl md:text-3xl">☁️</span> Áp suất (Tr 12)
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn flex-1 py-4 font-extrabold rounded-[1.5rem] text-[15px] md:text-lg flex items-center justify-center gap-2">
+                    <span class="text-2xl md:text-3xl">🔥</span> Nhiệt độ (Tr 10)
+                </button>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TAB 1: NỒNG ĐỘ (Thí nghiệm 2 - Trang 11)   -->
+            <!-- ========================================== -->
+            <div id="tab1" class="p-6 md:p-10 block animate-fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-[#e52e71] drop-shadow-sm">Ảnh hưởng của nồng độ</h2>
+                    <div class="mt-4 text-lg md:text-xl font-black glass-inner inline-block px-8 py-3 rounded-2xl border-2 border-[#ffb7b2]">
+                        <span class="text-blue-600">CH₃COO⁻</span> + H₂O ⇌ <span class="text-green-600">CH₃COOH</span> + <span class="text-pink-600">OH⁻</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-500 mt-3">Dung dịch có sẵn Phenolphthalein. Nồng độ OH⁻ quyết định độ đậm của màu hồng.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-around gap-10">
+                    <!-- Điều khiển -->
+                    <div class="flex flex-col gap-5">
+                        <button onclick="addSubstanceTab1('CH3COONa')" class="cute-btn px-6 py-4 rounded-2xl font-bold flex items-center gap-3 text-lg text-blue-800">
+                            <span class="text-3xl">➕</span> Thêm muối CH₃COONa
+                        </button>
+                        <button onclick="addSubstanceTab1('CH3COOH')" class="cute-btn px-6 py-4 rounded-2xl font-bold flex items-center gap-3 text-lg text-green-800">
+                            <span class="text-3xl">💧</span> Nhỏ vài giọt Giấm (CH₃COOH)
+                        </button>
+                        <div class="mt-2 p-5 glass-inner rounded-2xl border-l-4 border-pink-400 text-sm max-w-xs text-gray-700">
+                            <b class="text-pink-600 text-base">💡 Hiện tượng SGK:</b> 
+                            <br>- Thêm Muối -> Cân bằng dịch <b>thuận</b> sinh ra OH⁻ -> <b>Màu hồng đậm lên</b>.
+                            <br>- Thêm Giấm -> Cân bằng dịch <b>nghịch</b> giảm OH⁻ -> <b>Mất màu hồng</b>.
+                        </div>
+                    </div>
+
+                    <!-- Cốc thủy tinh -->
+                    <div class="beaker-container glass-texture rounded-b-[40px]">
+                        <div class="beaker-lip"></div>
+                        <div class="beaker-glass">
+                            <div id="beakerLiquid" class="beaker-liquid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ -->
+                    <div class="glass-inner p-6 rounded-3xl">
+                        <h3 class="text-center font-extrabold text-gray-700 mb-5">Nồng độ biểu kiến</h3>
+                        <div class="bar-container border-gray-300">
+                            <div class="bar-wrapper">
+                                <div id="barAc" class="bar bg-gradient-to-t from-blue-600 to-blue-400" style="height: 60px;">
+                                    <span id="valAc" class="bar-value text-blue-700">...</span>
+                                </div>
+                                <span class="bar-label text-blue-700 text-xs">CH₃COO⁻</span>
+                            </div>
+                            <div class="bar-wrapper">
+                                <div id="barHAc" class="bar bg-gradient-to-t from-green-600 to-green-400" style="height: 40px;">
+                                    <span id="valHAc" class="bar-value text-green-700">...</span>
+                                </div>
+                                <span class="bar-label text-green-700 text-xs">CH₃COOH</span>
+                            </div>
+                            <div class="bar-wrapper">
+                                <div id="barOH" class="bar bg-gradient-to-t from-pink-600 to-pink-400" style="height: 40px;">
+                                    <span id="valOH" class="bar-value text-pink-700">...</span>
+                                </div>
+                                <span class="bar-label text-pink-700 text-xs">OH⁻</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TAB 2: ÁP SUẤT (Ví dụ SGK Trang 12)        -->
+            <!-- ========================================== -->
+            <div id="tab2" class="p-6 md:p-10 hidden animate-fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-[#3b82f6] drop-shadow-sm">Ảnh hưởng của áp suất (Quy trình Haber)</h2>
+                    <div class="mt-4 text-lg md:text-xl font-black glass-inner inline-block px-8 py-3 rounded-2xl border-2 border-blue-200">
+                        <span class="text-blue-600">N₂ (g)</span> + <span class="text-gray-500">3H₂ (g)</span> ⇌ <span class="text-orange-600">2NH₃ (g)</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-500 mt-3">Tổng số mol khí tham gia (4) lớn hơn số mol khí tạo thành (2)</p>
+                    <p class="text-md text-blue-600 mt-2 font-extrabold animate-pulse">👇 Nén Piston làm tăng áp suất để xem các hạt nhảy múa nhé! 👇</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-16 mt-8">
+                    <!-- Xy-lanh -->
+                    <div class="cylinder-container" id="cylinderContainer">
+                        <div class="cylinder-body">
+                            <canvas id="particleCanvas" width="188" height="300"></canvas>
+                        </div>
+                        <div id="piston" class="piston">
+                            <div class="piston-handle"></div>
+                            <div class="piston-grip"></div>
+                            <span class="text-white text-xs font-black tracking-widest uppercase">Kéo Nén</span>
+                        </div>
+                    </div>
+
+                    <!-- Đồng hồ & Thông số -->
+                    <div class="flex flex-col items-center gap-6">
+                        <div class="gauge-container">
+                            <div class="gauge-ticks"></div>
+                            <div class="gauge-center"></div>
+                            <div id="gaugeNeedle" class="gauge-needle"></div>
+                            <div class="absolute bottom-3 text-xs font-extrabold text-slate-500">ÁP SUẤT</div>
+                        </div>
+                        
+                        <div class="glass-inner p-6 rounded-3xl border-l-4 border-blue-400 text-sm max-w-xs text-gray-800">
+                            <div class="flex justify-between mb-3 text-base">
+                                <b>Thể tích (V):</b> <span id="lblV" class="text-blue-700 font-black">100 L</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-blue-600 font-bold">● Khí N₂:</span> <span id="lblN2" class="font-bold">20 mol</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-500 font-bold">○ Khí H₂:</span> <span id="lblH2" class="font-bold">60 mol</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-orange-600 font-bold">🏵️ Khí NH₃:</span> <span id="lblNH3" class="font-bold">10 mol</span>
+                            </div>
+                            <hr class="my-4 border-gray-300">
+                            <p class="text-justify text-slate-700 text-sm leading-relaxed">
+                                <b class="text-blue-700">Le Chatelier:</b> Khi <b>tăng áp suất</b>, hệ chuyển dịch sang chiều <b>thuận</b> để làm <b>giảm số mol khí</b> chống lại sự tăng áp suất. NH₃ (cam) sinh ra nhiều hơn!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- TAB 3: NHIỆT ĐỘ (HỆ 2 ỐNG NGHIỆM)          -->
+            <!-- ========================================== -->
+            <div id="tab3" class="p-6 md:p-10 hidden animate-fade-in">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold text-[#f59e0b] drop-shadow-sm">Ảnh hưởng của nhiệt độ</h2>
+                    <div class="mt-4 text-lg md:text-xl font-black glass-inner inline-block px-8 py-3 rounded-2xl border-2 border-yellow-300">
+                        <span class="text-red-700">2NO₂</span> ⇌ <span class="text-gray-400">N₂O₄</span> &nbsp;&nbsp; <span class="text-blue-700"> (Δr H < 0)</span>
+                    </div>
+                    <p class="text-md font-semibold text-gray-500 mt-3">NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu). Phản ứng thuận là tỏa nhiệt.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-stretch justify-center gap-10 mt-6">
+                    <!-- Vùng hiển thị lý thuyết -->
+                    <div class="w-full md:w-1/2 flex flex-col gap-4 text-base text-gray-800 glass-inner p-6 rounded-3xl border-l-4 border-orange-400 shadow-sm">
+                        <p><b>2. Hệ phản ứng:</b> Ban đầu 2 ống nghiệm (a) và (b) đạt cân bằng ở nhiệt độ phòng. Phản ứng thuận tỏa nhiệt.</p>
+                        <p><b>3. Tiến hành:</b> Đóng khóa K để chia tách 2 ống độc lập. Ngâm ống (a) vào chậu nước đá, ống (b) để đối chứng.</p>
+                        
+                        <div id="explanationText" class="p-4 bg-white/70 rounded-2xl border border-white text-gray-500 italic flex-1 shadow-inner">
+                            👉 Hãy bấm <b>Đóng khóa K</b>, sau đó bấm <b>Ngâm đá ống (a)</b> để xem hiện tượng và lời giải nhé!
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-3 mt-2">
+                            <button onclick="toggleValveK()" id="btnValve" class="flex-1 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-2xl font-black hover:from-blue-700 hover:to-blue-600 transition shadow-lg transform active:scale-95 text-sm md:text-base">1. Đóng khóa K</button>
+                            <button onclick="applyIceBath()" id="btnIce" class="flex-1 py-4 bg-gray-300 text-white rounded-2xl font-black transition shadow-lg cursor-not-allowed text-sm md:text-base" disabled>2. Ngâm đá (a)</button>
+                            <button onclick="resetTab3()" class="py-4 px-5 bg-white text-gray-700 rounded-2xl font-black hover:bg-gray-100 transition shadow-md border border-gray-200">🔄 Đặt lại</button>
+                        </div>
+                    </div>
+
+                    <!-- Vùng mô phỏng hình ảnh -->
+                    <div class="w-full md:w-1/2 flex justify-center items-center glass-inner p-8 rounded-3xl border border-white min-h-[350px]">
+                        <div class="twin-tubes-container">
+                            <!-- Ống A -->
+                            <div class="test-tube-wrapper">
+                                <span class="tube-label">(a)</span>
+                                <div class="tube-stopper"></div>
+                                <div class="test-tube glass-texture">
+                                    <div id="gasA" class="tube-gas"></div>
+                                </div>
+                                <div id="iceBathContainer" class="ice-bath">
+                                    <div class="ice-cube" style="transform: rotate(15deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(-10deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(25deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(-5deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(45deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(5deg)"></div>
+                                    <div class="ice-cube" style="transform: rotate(-25deg)"></div>
+                                </div>
+                                <div id="iceLabel" class="absolute -bottom-8 text-sm font-black text-blue-600 opacity-0 transition-opacity bg-white/80 px-2 py-1 rounded-lg backdrop-blur-sm">Nước đá</div>
+                            </div>
+
+                            <!-- Ống nối và Khóa K -->
+                            <div style="position: relative; width: 80px; height: 180px;">
+                                <div class="connecting-pipe glass-texture">
+                                    <div id="pipeGas" class="pipe-gas"></div>
+                                    <div id="valveK" class="valve-k" onclick="toggleValveK()"></div>
+                                </div>
+                            </div>
+
+                            <!-- Ống B -->
+                            <div class="test-tube-wrapper">
+                                <span class="tube-label">(b)</span>
+                                <div class="tube-stopper"></div>
+                                <div class="test-tube glass-texture">
+                                    <div id="gasB" class="tube-gas"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- AI CHAT WIDGET (GEMINI API)                -->
+    <!-- ========================================== -->
+    <div class="chat-widget">
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <span class="text-lg">✨ Cô Thùy AI Trợ Giảng</span>
+                <button onclick="toggleChat()" class="text-white hover:text-gray-200 text-2xl font-bold">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg msg-ai">Chào trò! Cô là trợ lý AI. Trò có thắc mắc gì về thí nghiệm đang xem không? Giao diện mới nhìn "ma thuật" không nè! Hoặc trò có thể thử tạo câu hỏi để ôn bài nhé! 👇</div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">AI đang suy nghĩ...</div>
+            <div class="chat-input-area">
+                <button onclick="generateQuiz()" class="w-full py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-2xl font-bold transition shadow-md text-sm flex items-center justify-center gap-2 transform active:scale-95">
+                    ✨ Tạo Câu Hỏi Ôn Tập Về Tab Này
+                </button>
+                <div class="chat-input-box mt-1">
+                    <input type="text" id="userInput" class="chat-input text-sm" placeholder="Hỏi cô câu gì đi..." onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()" class="chat-send">➤</button>
+                </div>
+            </div>
+        </div>
+        <div class="chat-button" onclick="toggleChat()" id="chatBtn" title="Hỏi cô Thùy AI">
+            🤖
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CƠ CHẾ CHUYỂN TAB VÀ NGỮ CẢNH AI
+        // ==========================================
+        let currentActiveTab = 'tab1';
+
+        const tabContexts = {
+            'tab1': "Phản ứng thủy phân Sodium Acetate: CH3COO- + H2O <-> CH3COOH + OH-. Hiện tượng quan sát: Thêm CH3COONa làm tăng OH- (dung dịch hóa hồng đậm), thêm CH3COOH làm giảm OH- (mất màu hồng).",
+            'tab2': "Quá trình Haber: N2 + 3H2 <-> 2NH3. Hiện tượng quan sát: Nén piston làm giảm thể tích, tăng áp suất, cân bằng dịch chuyển theo chiều thuận sinh ra nhiều NH3 để làm giảm số mol khí.",
+            'tab3': "Phản ứng cân bằng khí: 2NO2 (nâu đỏ) <-> N2O4 (không màu), phản ứng thuận tỏa nhiệt (Delta H < 0). Ống nghiệm (b) giữ ở nhiệt độ phòng làm đối chứng. Khi đóng khóa K và ngâm ống (a) vào nước đá, nhiệt độ giảm làm cân bằng dịch chuyển theo chiều thuận (tỏa nhiệt). Kết quả ống (a) nhạt màu đi so với ống (b)."
+        };
+
+        function switchTab(tabId) {
+            document.getElementById('tab1').classList.add('hidden');
+            document.getElementById('tab2').classList.add('hidden');
+            document.getElementById('tab3').classList.add('hidden');
+            
+            document.getElementById('btn-tab1').classList.remove('active-tab1');
+            document.getElementById('btn-tab2').classList.remove('active-tab2');
+            document.getElementById('btn-tab3').classList.remove('active-tab3');
+            
+            document.getElementById(tabId).classList.remove('hidden');
+            if (tabId === 'tab1') document.getElementById('btn-tab1').classList.add('active-tab1');
+            else if (tabId === 'tab2') document.getElementById('btn-tab2').classList.add('active-tab2');
+            else if (tabId === 'tab3') document.getElementById('btn-tab3').classList.add('active-tab3');
+
+            currentActiveTab = tabId;
+        }
+
+        // ==========================================
+        // TÍCH HỢP GEMINI API
+        // ==========================================
+        const apiKey = ""; 
+        
+        function toggleChat() {
+            const panel = document.getElementById('chatPanel');
+            const btn = document.getElementById('chatBtn');
+            if (panel.style.display === 'flex') {
+                panel.style.display = 'none';
+                btn.style.transform = 'scale(1)';
+            } else {
+                panel.style.display = 'flex';
+                btn.style.transform = 'scale(0)';
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const chatMsgs = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${sender === 'user' ? 'msg-user' : 'msg-ai'}`;
+            msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+            chatMsgs.appendChild(msgDiv);
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        }
+
+        async function callGemini(prompt, systemPrompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let retries = 5; let delay = 1000;
+            
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "Xin lỗi, cô chưa hiểu ý trò lắm.";
+                } catch (error) {
+                    if (i === retries - 1) return "Lỗi kết nối AI. Trò vui lòng thử lại sau nhé!";
+                    await new Promise(res => setTimeout(res, delay)); delay *= 2; 
+                }
+            }
+        }
+
+        function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+        async function sendMessage() {
+            const inputEl = document.getElementById('userInput');
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            appendMessage('user', text);
+            inputEl.value = '';
+            document.getElementById('typingIndicator').style.display = 'block';
+
+            const context = tabContexts[currentActiveTab];
+            const systemPrompt = "Bạn là cô Thùy, giáo viên hóa học THPT tại TP.HCM, thích sự sáng tạo, đổi mới, rất dễ thương và gần gũi với học sinh. Xưng 'cô' và gọi người dùng là 'trò' hoặc 'em'. Nhiệm vụ của bạn là giải đáp câu hỏi của học sinh liên quan đến nguyên lý Le Chatelier. Trả lời ngắn gọn, dưới 4 câu, thân thiện, dùng nhiều biểu tượng cảm xúc. Nếu câu hỏi không liên quan đến Hóa học, hãy nhắc nhở học sinh dễ thương.";
+            const userPrompt = `Học sinh đang xem thí nghiệm: "${context}". Câu hỏi của học sinh: "${text}"`;
+
+            const aiResponse = await callGemini(userPrompt, systemPrompt);
+            
+            document.getElementById('typingIndicator').style.display = 'none';
+            appendMessage('ai', aiResponse);
+        }
+
+        async function generateQuiz() {
+            appendMessage('user', 'Cô ơi, tạo cho em 1 câu hỏi ôn tập về thí nghiệm này nhé!');
+            document.getElementById('typingIndicator').style.display = 'block';
+
+            const context = tabContexts[currentActiveTab];
+            const systemPrompt = "Bạn là cô Thùy, giáo viên hóa học cực dễ thương ở TP.HCM chuyên ra đề thi thú vị gắn với thực tế.";
+            const userPrompt = `Dựa vào kiến thức của thí nghiệm hiện tại: "${context}". Hãy tạo 1 câu hỏi trắc nghiệm khách quan vui nhộn để kiểm tra học sinh. Định dạng đầu ra:\n[Câu hỏi]\nA. ...\nB. ...\nC. ...\nD. ...\n\n[Giải thích chi tiết (in đậm đáp án đúng)]`;
+
+            const aiResponse = await callGemini(userPrompt, systemPrompt);
+            
+            document.getElementById('typingIndicator').style.display = 'none';
+            appendMessage('ai', aiResponse);
+        }
+
+        // ==========================================
+        // TAB 1: NỒNG ĐỘ (SODIUM ACETATE)
+        // ==========================================
+        let c_Ac = 40, c_HAc = 20, c_OH = 20;
+        const Kc_tab1 = (20 * 20) / 40; 
+
+        function updateTab1UI() {
+            document.getElementById('barAc').style.height = Math.min(c_Ac, 150) + 'px';
+            document.getElementById('valAc').innerText = c_Ac.toFixed(1);
+            document.getElementById('barHAc').style.height = Math.min(c_HAc, 150) + 'px';
+            document.getElementById('valHAc').innerText = c_HAc.toFixed(1);
+            document.getElementById('barOH').style.height = Math.min(c_OH, 150) + 'px';
+            document.getElementById('valOH').innerText = c_OH.toFixed(1);
+
+            let ratio = Math.min(Math.max(c_OH / 50, 0), 1); 
+            // Màu hồng phấn đậm dần
+            let r = Math.round(250 + ratio * (255 - 250));
+            let g = Math.round(245 - ratio * (245 - 20));
+            let b = Math.round(250 - ratio * (250 - 147));
+            document.getElementById('beakerLiquid').style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.8)`;
+        }
+
+        function tab1Loop() {
+            let Q = (c_HAc * c_OH) / c_Ac;
+            if (Math.abs(Q - Kc_tab1) > 0.05) {
+                let shift = (Kc_tab1 - Q) * 0.1; 
+                if (shift > 0 && c_Ac > 1) { 
+                    c_Ac -= shift; c_HAc += shift; c_OH += shift;
+                } else if (shift < 0 && c_HAc > 1 && c_OH > 1) { 
+                    c_Ac -= shift; c_HAc += shift; c_OH += shift; 
+                }
+                c_Ac = Math.max(1, c_Ac); c_HAc = Math.max(1, c_HAc); c_OH = Math.max(1, c_OH);
+                updateTab1UI();
+            }
+            requestAnimationFrame(tab1Loop);
+        }
+
+        function addSubstanceTab1(type) {
+            if(type === 'CH3COONa') c_Ac += 30; 
+            if(type === 'CH3COOH') c_HAc += 30; 
+            updateTab1UI();
+        }
+        updateTab1UI(); tab1Loop();
+
+        // ==========================================
+        // TAB 2: ÁP SUẤT (HABER PROCESS)
+        // ==========================================
+        const piston = document.getElementById('piston');
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const gaugeNeedle = document.getElementById('gaugeNeedle');
+        
+        let V = 200; 
+        let n_N2 = 30; let n_H2 = 90; let n_NH3 = 20; 
+        const Kc_tab2 = (20*20 * 200*200) / (30 * Math.pow(90, 3)); 
+
+        let isDragging = false; let startY, startTop;
+
+        piston.addEventListener('mousedown', (e) => { isDragging = true; startY = e.clientY; startTop = parseInt(window.getComputedStyle(piston).top) || 50; piston.style.cursor = 'grabbing'; });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            let dy = e.clientY - startY; let newTop = startTop + dy;
+            newTop = Math.max(0, Math.min(newTop, 220)); piston.style.top = newTop + 'px';
+            V = 250 - newTop; updateTab2UI();
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; piston.style.cursor = 'ns-resize'; });
+
+        let particles = []; const TOTAL_PARTICLES = 120;
+        for(let i=0; i<TOTAL_PARTICLES; i++){
+            particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3, type: 'N2' });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let pistonTop = parseInt(window.getComputedStyle(piston).top) || 50; let ceilingY = pistonTop + 30;
+            
+            let totalMoles = n_N2 + n_H2 + n_NH3;
+            let num_N2 = Math.round(TOTAL_PARTICLES * (n_N2 / totalMoles));
+            let num_H2 = Math.round(TOTAL_PARTICLES * (n_H2 / totalMoles));
+            let activeParticles = Math.round(TOTAL_PARTICLES * (totalMoles / 140)); 
+
+            particles.forEach((p, index) => {
+                if (index >= activeParticles) return; 
+
+                if (index < num_N2) p.type = 'N2';
+                else if (index < num_N2 + num_H2) p.type = 'H2';
+                else p.type = 'NH3';
+
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 5 || p.x > canvas.width - 5) p.vx *= -1;
+                if (p.y > canvas.height - 5) p.vy *= -1;
+                if (p.y < ceilingY + 5) { p.y = ceilingY + 5; p.vy *= -1; }
+                
+                ctx.beginPath();
+                if(p.type === 'N2') {
+                    ctx.arc(p.x, p.y, 5, 0, Math.PI*2); ctx.fillStyle = '#60a5fa'; ctx.fill(); // Xanh sáng
+                } else if (p.type === 'H2') {
+                    ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fillStyle = '#f8fafc'; ctx.fill(); // Trắng
+                } else {
+                    ctx.arc(p.x, p.y, 6, 0, Math.PI*2); ctx.fillStyle = '#f97316'; ctx.fill(); // Cam
+                }
+            });
+        }
+
+        function updateTab2UI() {
+            let P = ((n_N2 + n_H2 + n_NH3) / V) * 120; 
+            gaugeNeedle.style.transform = `rotate(${Math.min(Math.max(P - 130, -135), 135)}deg)`;
+            document.getElementById('lblV').innerText = Math.round(V) + ' L';
+            document.getElementById('lblN2').innerText = n_N2.toFixed(1) + ' mol';
+            document.getElementById('lblH2').innerText = n_H2.toFixed(1) + ' mol';
+            document.getElementById('lblNH3').innerText = n_NH3.toFixed(1) + ' mol';
+        }
+
+        function tab2Loop() {
+            let Q = (n_NH3*n_NH3 * V*V) / (n_N2 * Math.pow(n_H2, 3));
+            if (Math.abs(Q - Kc_tab2) > 0.001) {
+                let shift = (Kc_tab2 - Q) * 0.0005; 
+                if (shift > 0 && n_N2 > 1 && n_H2 > 3) { 
+                    n_N2 -= shift; n_H2 -= 3*shift; n_NH3 += 2*shift; 
+                } 
+                else if (shift < 0 && n_NH3 > 2) { 
+                    n_N2 -= shift; n_H2 -= 3*shift; n_NH3 += 2*shift; 
+                }
+                updateTab2UI();
+            }
+            drawParticles(); requestAnimationFrame(tab2Loop);
+        }
+        updateTab2UI(); piston.style.top = '50px'; tab2Loop();
+
+        // ==========================================
+        // TAB 3: NHIỆT ĐỘ (HỆ 2 ỐNG NGHIỆM)
+        // ==========================================
+        let isValveClosed = false;
+        let isIced = false;
+        let tempA = 25;
+        const ROOM_TEMP = 25;
+        const COLD_TEMP = 0;
+
+        function toggleValveK() {
+            const valve = document.getElementById('valveK');
+            const btnValve = document.getElementById('btnValve');
+            const btnIce = document.getElementById('btnIce');
+            const pipeGas = document.getElementById('pipeGas');
+
+            isValveClosed = !isValveClosed;
+            
+            if (isValveClosed) {
+                valve.classList.add('closed');
+                btnValve.innerText = "Mở khóa K";
+                btnValve.classList.replace('from-blue-600', 'from-red-500');
+                btnValve.classList.replace('to-blue-500', 'to-red-600');
+                btnValve.classList.replace('hover:from-blue-700', 'hover:from-red-600');
+                btnValve.classList.replace('hover:to-blue-600', 'hover:to-red-700');
+                pipeGas.style.opacity = '0'; 
+                
+                btnIce.disabled = false;
+                btnIce.classList.replace('bg-gray-300', 'bg-blue-400');
+                btnIce.classList.replace('cursor-not-allowed', 'cursor-pointer');
+                btnIce.classList.add('hover:bg-blue-500');
+            } else {
+                valve.classList.remove('closed');
+                btnValve.innerText = "1. Đóng khóa K";
+                btnValve.classList.replace('from-red-500', 'from-blue-600');
+                btnValve.classList.replace('to-red-600', 'to-blue-500');
+                btnValve.classList.replace('hover:from-red-600', 'hover:from-blue-700');
+                btnValve.classList.replace('hover:to-red-700', 'hover:to-blue-600');
+                pipeGas.style.opacity = '0.9';
+                
+                resetTab3(); 
+            }
+        }
+
+        function applyIceBath() {
+            if (!isValveClosed) return; 
+            
+            isIced = true;
+            document.getElementById('iceBathContainer').style.opacity = '1';
+            document.getElementById('iceLabel').style.opacity = '1';
+            
+            const btnIce = document.getElementById('btnIce');
+            btnIce.disabled = true;
+            btnIce.classList.replace('bg-blue-400', 'bg-gray-400');
+            btnIce.classList.remove('hover:bg-blue-500');
+            btnIce.classList.add('cursor-not-allowed');
+
+            document.getElementById('explanationText').innerHTML = `
+                <b class="text-blue-700 text-lg">✨ Giải thích khoa học:</b><br>
+                Khi ngâm ống (a) vào nước đá, nhiệt độ giảm. Theo nguyên lý Le Chatelier, cân bằng chuyển dịch theo chiều làm tăng nhiệt độ (chiều <b>tỏa nhiệt</b>).<br>
+                Vì phản ứng thuận tỏa nhiệt, cân bằng trong ống (a) chuyển dịch <b>từ trái sang phải</b>.<br>
+                Hệ quả: Khí NO₂ (nâu đỏ) bị tiêu hao, khí N₂O₄ (không màu) sinh ra thêm. Làm cho màu ống (a) <b>nhạt đi</b> so với ống đối chứng (b).
+            `;
+            document.getElementById('explanationText').classList.replace('text-gray-500', 'text-gray-800');
+            document.getElementById('explanationText').classList.remove('italic');
+            document.getElementById('explanationText').classList.add('bg-blue-50/90', 'border-blue-300');
+        }
+
+        function resetTab3() {
+            isIced = false;
+            tempA = ROOM_TEMP;
+            document.getElementById('iceBathContainer').style.opacity = '0';
+            document.getElementById('iceLabel').style.opacity = '0';
+            
+            if (isValveClosed) {
+                const btnIce = document.getElementById('btnIce');
+                btnIce.disabled = false;
+                btnIce.classList.replace('bg-gray-400', 'bg-blue-400');
+                btnIce.classList.remove('cursor-not-allowed');
+                btnIce.classList.add('hover:bg-blue-500');
+            }
+            
+            document.getElementById('explanationText').innerHTML = "👉 Hãy bấm <b>Đóng khóa K</b>, sau đó bấm <b>Ngâm đá ống (a)</b> để xem hiện tượng và lời giải nhé!";
+            document.getElementById('explanationText').className = "p-4 bg-white/70 rounded-2xl border border-white text-gray-500 italic mt-2 flex-1 shadow-inner";
+            
+            if(!isValveClosed) {
+                 const valve = document.getElementById('valveK');
+                 valve.classList.remove('closed');
+            }
+        }
+
+        function updateTab3Color() {
+            let ratio = tempA / 25; 
+            let r = Math.round(238 - ratio * (238 - 139));
+            let g = Math.round(224 - ratio * (224 - 69));
+            let b = Math.round(185 - ratio * (185 - 19));
+            
+            document.getElementById('gasA').style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.9)`;
+            document.getElementById('gasB').style.backgroundColor = `rgba(139, 69, 19, 0.9)`;
+            document.getElementById('pipeGas').style.backgroundColor = `rgba(139, 69, 19, 0.9)`;
+        }
+
+        function tab3Loop() {
+            let targetTemp = isIced ? COLD_TEMP : ROOM_TEMP;
+            if (Math.abs(tempA - targetTemp) > 0.1) {
+                tempA += (targetTemp - tempA) * 0.02; 
+                updateTab3Color();
+            }
+            requestAnimationFrame(tab3Loop);
+        }
+        
+        updateTab3Color(); 
+        tab3Loop();
+
+    </script>
+</body>
+</html>
